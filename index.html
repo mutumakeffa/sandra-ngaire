@@ -127,6 +127,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .roles { flex-wrap: nowrap; gap: .35rem; }
   .roles span { font-size: clamp(.55rem, 2.45vw, .66rem); letter-spacing: .04em; padding: .3rem .55rem; white-space: nowrap; }
   .tagline { font-size: 1.15rem; }
+  .tagline-end { display: block; }
+  .hero .btn.ghost { display: none; }
+  h2 { font-size: var(--step-2); }
 }
 
 /* sections */
@@ -167,7 +170,7 @@ section { scroll-margin-top: 4.5rem; }
 .offer .lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin-top: .6rem; max-width: 46rem; }
 
 /* programme */
-.programme { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; counter-reset: wk; position: relative; }
+.programme { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.8fr) minmax(0, 1fr); gap: 1rem; counter-reset: wk; position: relative; }
 .programme::before { content: ""; position: absolute; top: 1.2rem; left: 10%; right: 10%; height: 2px; background: var(--line); }
 .programme li { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1rem; min-width: 0; }
 .programme .n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--navy); color: var(--on-dark); font-family: var(--font-display); font-weight: 700; display: grid; place-items: center; justify-self: center; box-shadow: 0 0 0 6px var(--paper); }
@@ -180,11 +183,14 @@ section { scroll-margin-top: 4.5rem; }
 .programme .elective h4 { color: var(--on-dark); }
 .programme .elective p { color: var(--band-muted); }
 .programme .elective .badge { align-self: center; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; background: var(--navy); color: var(--on-dark); padding: .15rem .6rem; border-radius: 999px; }
-.programme .elective ul { list-style: none; margin: .5rem 0 0; padding: .6rem 0 0; border-top: 1px solid color-mix(in srgb, var(--on-dark) 35%, transparent); display: grid; gap: .45rem; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+.programme .elective ul { list-style: none; margin: .5rem 0 0; padding: .6rem 0 0; border-top: 1px solid color-mix(in srgb, var(--on-dark) 35%, transparent); display: grid; justify-content: center; text-align: left; gap: .45rem; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+.programme .elective ul li { white-space: nowrap; display: flex; align-items: center; gap: .5rem; }
+.programme .elective ul li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--band-muted); }
 .programme-notes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .pill { font-size: var(--step--1); font-weight: 600; padding: .5rem 1rem; border-radius: 999px; background: var(--navy); color: var(--on-dark); }
 .pill.outline { background: transparent; color: var(--ink); border: 1.5px solid var(--navy); }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .programme .elective ul { justify-content: start; }
   .programme { grid-template-columns: 1fr; }
   .programme::before { left: 1.2rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
   .programme li { grid-template-columns: 2.4rem minmax(0, 1fr); grid-template-rows: auto; align-items: start; }
@@ -304,7 +310,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="hero-copy">
         <h1 id="hero-name">Sandra <span class="last">Ngaire</span></h1>
         <div class="roles"><span>Executive Brand Strategist</span><span>Trainer &amp; Speaker</span></div>
-        <p class="tagline">Strengthening leadership brands. <em>Elevating executive presence.</em> Building influential voices.</p>
+        <p class="tagline">Strengthening leadership brands. <em>Elevating executive presence.</em> <span class="tagline-end">Building influential voices.</span></p>
         <div class="actions">
           <a class="btn" href="#work">See how I work with leaders</a>
           <a class="btn ghost" href="#contact">Let’s connect</a>
@@ -370,16 +376,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h3 id="prog-h">The Visible Leader Programme</h3>
         <p class="lede">Six weeks. Five group sessions. One path from clarity to visibility.</p>
         <ol class="programme">
-          <li><span class="n">1</span><div class="body"><h4>Clarity</h4><p>Who you are and what you are building</p><span class="tag label">In-person launch</span></div></li>
+          <li><span class="n">1</span><div class="body"><h4>Clarity</h4><p>Who you are and what you are building</p></div></li>
           <li><span class="n">2</span><div class="body"><h4>Showing Up</h4><p>Presence in the room and with your people</p></div></li>
           <li><span class="n">3</span><div class="body"><h4>Positioning and Visibility</h4><p>What you want to be known for, offline and online</p></div></li>
-          <li class="elective"><span class="n">4</span><div class="body"><span class="badge">Your choice</span><h4>Your Elective</h4><p>Chosen with you</p>
-            <ul><li>AI-Ready Leadership</li><li>The Leader as the Face of the Brand</li><li>Leading Culture Through Brand Values</li><li>Reputation and Presence</li></ul></div></li>
-          <li><span class="n">5</span><div class="body"><h4>Representing the Organisation</h4><p>Brand alignment and your 90-day plan</p><span class="tag label">Graduation</span></div></li>
+          <li class="elective"><span class="n">4</span><div class="body"><span class="badge">Your choice</span><h4>One Elective, Chosen with you</h4>
+            <ul><li>AI-Ready Leadership</li><li>The Leader as the Face of the Brand</li><li>Leading Culture Through Brand Values</li></ul></div></li>
+          <li><span class="n">5</span><div class="body"><h4>Representing the Organisation</h4><p>Brand alignment and your 90-day plan</p></div></li>
         </ol>
         <div class="programme-notes">
           <span class="pill">Plus a one-to-one session for every leader</span>
-          <span class="pill outline">Cohorts of 12 to 15 leaders · Virtual, with an in-person launch</span>
+          <span class="pill outline">Cohort based</span>
         </div>
       </article>
 
