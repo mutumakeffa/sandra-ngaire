@@ -8,6 +8,7 @@
 <meta name="description" content="Sandra Ngaire, Executive Brand Strategist, Trainer and Speaker. Strengthening leadership brands, elevating executive presence and building influential voices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: an executive profile. Asymmetric, left-anchored text with the portrait breaking out of a crimson band;
@@ -61,12 +62,17 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--crimson-ink); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h2 { font-size: var(--step-3); font-weight: 700; }             /* section titles */
+h3 { font-size: var(--step-2); font-weight: 700; }             /* sub-section titles */
+h4, .card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.25; } /* card titles */
+/* uppercase labels share one style */
+.eyebrow, .label { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 p { margin: 0; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 
 /* three-dot brand marker */
-.eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: var(--step--1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { display: inline-flex; align-items: center; gap: .75rem; color: var(--muted); }
 .dots { display: inline-flex; gap: 5px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--navy); }
 .dots i:nth-child(2) { background: var(--crimson); }
@@ -85,6 +91,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav .cta { color: var(--on-dark); background: var(--crimson); padding: .35rem .9rem; border-radius: 999px; }
 .nav .cta:hover { color: var(--on-dark); background: var(--navy); }
 @media (max-width: 720px) { .nav a:not(.cta) { display: none; } }
+/* phones only: the bar stays out of the way at the top and slides in once you scroll down */
+@media (max-width: 600px) {
+  .site-header { position: fixed; left: 0; right: 0; transition: transform .3s ease, opacity .3s ease; }
+  html.js .site-header:not(.scrolled):not(:focus-within) { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); opacity: 0; pointer-events: none; }
+}
 
 /* hero */
 .hero { overflow: hidden; }
@@ -122,17 +133,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 section { scroll-margin-top: 4.5rem; }
 .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .section-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
-.section-head h2 { font-size: var(--step-3); font-weight: 700; }
 .section-head p { color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
 /* crimson manifesto band */
 .band { background: var(--crimson); color: var(--on-dark); }
 .band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.5rem, 8vw, 6rem); }
-.band h2 { font-size: var(--step-3); font-weight: 800; }
 .band h2 span { display: block; color: var(--band-muted); }
 .band .copy { display: grid; gap: 1.1rem; max-width: 36rem; }
-.band .copy p:first-child { font-size: var(--step-1); line-height: 1.5; font-weight: 500; }
-.band .copy p:last-child { border-top: 1px solid color-mix(in srgb, var(--on-dark) 35%, transparent); padding-top: 1.1rem; font-weight: 600; }
 .band .eyebrow { color: var(--band-muted); margin-bottom: 1.25rem; }
 @media (max-width: 760px) { .band .wrap { grid-template-columns: 1fr; } }
 
@@ -142,8 +149,8 @@ section { scroll-margin-top: 4.5rem; }
 .about figure img { border-radius: 1.25rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; width: 100%; }
 .about figcaption { margin-top: .75rem; font-size: var(--step--1); color: var(--muted); }
 .about .copy { display: grid; gap: 1.1rem; max-width: 38rem; }
-.about .belief { margin-top: .75rem; font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; line-height: 1.25; }
-.about .belief strong { color: var(--crimson-ink); font-weight: 700; }
+.about .belief { margin-top: .5rem; font-size: var(--step-1); line-height: 1.5; }
+.about .belief strong { color: var(--crimson-ink); font-weight: 600; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about figure { position: static; max-width: 22rem; } }
@@ -152,13 +159,11 @@ section { scroll-margin-top: 4.5rem; }
 .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .offers a { text-decoration: none; display: grid; gap: .35rem; padding: 1.25rem 1.25rem 1.4rem; border-top: 3px solid var(--navy); background: var(--card); }
 .offers a:hover { border-top-color: var(--crimson); }
-.offers small { font-size: var(--step--1); color: var(--muted); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.offers strong { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+.offers small { color: var(--muted); }
 .offers span { color: var(--muted); font-size: var(--step--1); }
 @media (max-width: 760px) { .offers { grid-template-columns: 1fr; } }
 
 .offer { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); margin-top: clamp(2.5rem, 5vw, 4rem); }
-.offer h3 { font-size: var(--step-2); font-weight: 700; }
 .offer .lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; margin-top: .6rem; max-width: 46rem; }
 
 /* programme */
@@ -167,9 +172,9 @@ section { scroll-margin-top: 4.5rem; }
 .programme li { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1rem; min-width: 0; }
 .programme .n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--navy); color: var(--on-dark); font-family: var(--font-display); font-weight: 700; display: grid; place-items: center; justify-self: center; box-shadow: 0 0 0 6px var(--paper); }
 .programme .body { background: var(--card); border-radius: 1rem; padding: 1.25rem 1.1rem; display: flex; flex-direction: column; gap: .4rem; text-align: center; }
-.programme h4 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--crimson-ink); line-height: 1.2; }
+.programme h4 { color: var(--crimson-ink); }
 .programme p { font-size: var(--step--1); color: var(--muted); line-height: 1.5; }
-.programme .tag { margin-top: auto; padding-top: .6rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.programme .tag { margin-top: auto; padding-top: .6rem; color: var(--muted); }
 .programme .elective .n { background: var(--crimson); }
 .programme .elective .body { background: var(--crimson); color: var(--on-dark); }
 .programme .elective h4 { color: var(--on-dark); }
@@ -190,18 +195,15 @@ section { scroll-margin-top: 4.5rem; }
 /* partnership */
 .partner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4rem); margin-top: 2rem; }
 .partner .who { display: grid; gap: 1rem; align-content: start; max-width: 32rem; }
-.partner .who p:first-child { font-weight: 500; }
 .focus { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .focus li { display: grid; grid-template-columns: minmax(9rem, .9fr) minmax(0, 1.6fr); gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .focus li:first-child { border-top: 1px solid var(--line); }
-.focus b { font-family: var(--font-display); font-weight: 700; line-height: 1.3; }
 .focus span { color: var(--muted); font-size: .95rem; }
 @media (max-width: 760px) { .partner, .focus li { grid-template-columns: 1fr; } .focus li { gap: .25rem; } }
 
 /* speaking */
 .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 .theme { background: var(--card); border-radius: 1rem; padding: 1.5rem; display: grid; gap: .4rem; align-content: start; }
-.theme h4 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
 .theme .sub { color: var(--crimson-ink); font-weight: 600; font-size: .95rem; }
 .theme p:last-child { color: var(--muted); font-size: .95rem; }
 .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
@@ -217,11 +219,11 @@ section { scroll-margin-top: 4.5rem; }
 .roles-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
 .roles-grid li { display: grid; min-width: 0; }
 .roles-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #FFFFFF; border-radius: 1rem; padding: .75rem; border: 1px solid var(--line); }
-@media (max-width: 760px) { .roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; } }
+@media (max-width: 600px) { .roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; } }
 
 .sectors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .sector { display: grid; gap: .6rem; align-content: start; padding: 1.25rem; border-radius: 1rem; background: var(--paper); }
-.sector h4 { margin: 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--crimson-ink); }
+.sector h4 { font-family: var(--font-body); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; color: var(--crimson-ink); }
 .sector ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-weight: 500; }
 .sector .note { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
 @media (max-width: 900px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -229,7 +231,7 @@ section { scroll-margin-top: 4.5rem; }
 
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .stage img { border-radius: 1rem; width: 100%; aspect-ratio: 512 / 415; object-fit: cover; }
-.stage h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+.stage h3 { margin-bottom: 1rem; }
 .stage ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
 .stage li { display: grid; gap: .1rem; padding-left: 1rem; border-left: 3px solid var(--crimson); }
 .stage li b { font-weight: 600; }
@@ -240,7 +242,6 @@ section { scroll-margin-top: 4.5rem; }
 .quotes { columns: 2 20rem; column-gap: 1rem; }
 .quote { break-inside: avoid; margin: 0 0 1rem; background: var(--card); border-radius: 1rem; padding: 1.5rem; display: grid; gap: 1rem; }
 .quote blockquote { margin: 0; display: grid; gap: .8rem; }
-.quote.lead blockquote { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.4; font-weight: 500; }
 .quote figcaption { display: grid; gap: .1rem; font-size: var(--step--1); color: var(--muted); padding-top: .9rem; border-top: 1px solid var(--line); }
 .quote figcaption b { color: var(--ink); font-size: .95rem; }
 .stars { color: var(--crimson-ink); letter-spacing: .1em; font-size: .9rem; }
@@ -250,11 +251,10 @@ section { scroll-margin-top: 4.5rem; }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 2rem; align-items: end; padding-block: clamp(3.5rem, 8vw, 6rem) 0; }
 .contact .copy { display: grid; gap: 1.5rem; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 .contact .eyebrow { color: #C9CBEA; }
-.contact h2 { font-size: var(--step-3); font-weight: 800; }
 .contact .intro { font-size: var(--step-1); line-height: 1.5; color: #DADBF0; max-width: 34rem; }
 .channels { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; max-width: 34rem; }
 .channels li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .85rem 1rem; border-radius: .85rem; background: color-mix(in srgb, #FFFFFF 8%, transparent); }
-.channels small { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #C9CBEA; }
+.channels small { color: #C9CBEA; }
 .channels a, .channels .val { font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .copy-btn { font: inherit; font-size: .8rem; font-weight: 600; color: var(--on-dark); background: transparent; border: 1.5px solid #8F93C9; border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
 .copy-btn:hover { background: #FFFFFF; color: #262A5E; }
@@ -339,7 +339,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </figure>
       <div class="copy">
         <span class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>About</span>
-        <h2 id="about-h" style="font-size: var(--step-3)">From building brands to building the leaders behind them</h2>
+        <h2 id="about-h">From building brands to building the leaders behind them</h2>
         <p>I am Sandra Ngaire, an Executive Brand Strategist, Trainer and Speaker. I work with organisations and leaders to strengthen leadership brands, elevate executive presence and build strategic visibility.</p>
         <p>My professional journey has been shaped by over eight years of experience across brand strategy, marketing and communications in East Africa. From agency and corporate marketing to brand management and regional communications, I have worked across sectors including FMCG, hospitality, financial services, education and professional services. These experiences gave me a strong understanding of how brands compete for attention, establish distinction and build meaningful connections with their audiences.</p>
         <p>Over time, my work expanded beyond traditional brand and marketing functions into stakeholder engagement, community development and leadership development.</p>
@@ -361,21 +361,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <nav class="offers" aria-label="Services">
-        <a href="#programme"><small>For organisations</small><strong>The Visible Leader Programme</strong><span>Six-week cohort for 12 to 15 leaders</span></a>
-        <a href="#partnership"><small>For individuals</small><strong>Executive brand strategy partnership</strong><span>One-to-one, for executives and founders</span></a>
-        <a href="#speaking"><small>For events &amp; teams</small><strong>Speaking, training &amp; workshops</strong><span>Keynotes, workshops and masterclasses</span></a>
+        <a href="#programme"><small class="label">For organisations</small><strong class="card-title">The Visible Leader Programme</strong><span>Six-week cohort for 12 to 15 leaders</span></a>
+        <a href="#partnership"><small class="label">For individuals</small><strong class="card-title">Executive brand strategy partnership</strong><span>One-to-one, for executives and founders</span></a>
+        <a href="#speaking"><small class="label">For events &amp; teams</small><strong class="card-title">Speaking, training &amp; workshops</strong><span>Keynotes, workshops and masterclasses</span></a>
       </nav>
 
       <article id="programme" class="offer" aria-labelledby="prog-h">
         <h3 id="prog-h">The Visible Leader Programme</h3>
         <p class="lede">Six weeks. Five group sessions. One path from clarity to visibility.</p>
         <ol class="programme">
-          <li><span class="n">1</span><div class="body"><h4>Clarity</h4><p>Who you are and what you are building</p><span class="tag">In-person launch</span></div></li>
+          <li><span class="n">1</span><div class="body"><h4>Clarity</h4><p>Who you are and what you are building</p><span class="tag label">In-person launch</span></div></li>
           <li><span class="n">2</span><div class="body"><h4>Showing Up</h4><p>Presence in the room and with your people</p></div></li>
           <li><span class="n">3</span><div class="body"><h4>Positioning and Visibility</h4><p>What you want to be known for, offline and online</p></div></li>
           <li class="elective"><span class="n">4</span><div class="body"><span class="badge">Your choice</span><h4>Your Elective</h4><p>Chosen with you</p>
             <ul><li>AI-Ready Leadership</li><li>The Leader as the Face of the Brand</li><li>Leading Culture Through Brand Values</li><li>Reputation and Presence</li></ul></div></li>
-          <li><span class="n">5</span><div class="body"><h4>Representing the Organisation</h4><p>Brand alignment and your 90-day plan</p><span class="tag">Graduation</span></div></li>
+          <li><span class="n">5</span><div class="body"><h4>Representing the Organisation</h4><p>Brand alignment and your 90-day plan</p><span class="tag label">Graduation</span></div></li>
         </ol>
         <div class="programme-notes">
           <span class="pill">Plus a one-to-one session for every leader</span>
@@ -392,11 +392,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <p>I work alongside you to define your positioning, shape your narrative and strengthen your visibility through strategic communications, thought leadership and intentional engagement.</p>
           </div>
           <ul class="focus" aria-label="What we work on">
-            <li><b>Positioning &amp; Narrative</b><span>Defining what you want to be known for and shaping a compelling professional narrative.</span></li>
-            <li><b>Executive Presence</b><span>Strengthening how you communicate, present yourself and engage across professional settings.</span></li>
-            <li><b>Thought Leadership</b><span>Identifying the ideas you want to be associated with, and developing ways to communicate your perspective and expertise.</span></li>
-            <li><b>Visibility &amp; Influence</b><span>Creating opportunities for visibility through speaking engagements, panels, podcasts, media and industry platforms.</span></li>
-            <li><b>Opportunity Development</b><span>Aligning your visibility with your wider ambitions: attracting clients, securing speaking engagements, developing partnerships or advancing new ventures.</span></li>
+            <li><b class="card-title">Positioning &amp; Narrative</b><span>Defining what you want to be known for and shaping a compelling professional narrative.</span></li>
+            <li><b class="card-title">Executive Presence</b><span>Strengthening how you communicate, present yourself and engage across professional settings.</span></li>
+            <li><b class="card-title">Thought Leadership</b><span>Identifying the ideas you want to be associated with, and developing ways to communicate your perspective and expertise.</span></li>
+            <li><b class="card-title">Visibility &amp; Influence</b><span>Creating opportunities for visibility through speaking engagements, panels, podcasts, media and industry platforms.</span></li>
+            <li><b class="card-title">Opportunity Development</b><span>Aligning your visibility with your wider ambitions: attracting clients, securing speaking engagements, developing partnerships or advancing new ventures.</span></li>
           </ul>
         </div>
       </article>
@@ -467,7 +467,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h2 id="kw-h">What clients and participants say</h2>
       </div>
       <div class="quotes">
-        <figure class="quote lead">
+        <figure class="quote">
           <span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
           <blockquote>
             <p>I had the pleasure of working with Sandra Ngaire and her expertise is nothing short of exceptional.</p>
@@ -486,7 +486,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <blockquote><p>Sandra’s extensive experience, support, and guidance in enhancing my LinkedIn profile were truly remarkable. The result was nothing short of excellent and impressive.</p></blockquote>
           <figcaption><b>Antony Gitau</b>Reviewed Sandra’s brand consulting services</figcaption>
         </figure>
-        <figure class="quote lead">
+        <figure class="quote">
           <blockquote><p>I learned that personal branding is not just what I build, but how consistently I show my skills, values, and impact so people trust and remember me.</p></blockquote>
           <figcaption><b>Workshop participant</b>Personal branding workshop</figcaption>
         </figure>
@@ -513,9 +513,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h2 id="contact-h">Let’s build a leadership brand people remember.</h2>
         <p class="intro">Looking to develop your organisation’s leadership brands, elevate executive presence or build a more intentional professional brand? I’d love to explore how we can work together.</p>
         <ul class="channels">
-          <li><small>Email</small><a class="val" href="mailto:sandrangaire.brand@gmail.com">sandrangaire.brand@gmail.com</a><button class="copy-btn" type="button" id="copy-email" data-copy="sandrangaire.brand@gmail.com">Copy</button></li>
-          <li><small>WhatsApp</small><a class="val" href="https://wa.me/254739588980" target="_blank" rel="noopener">+254 739 588980</a><button class="copy-btn" type="button" id="copy-phone" data-copy="+254 739 588980">Copy</button></li>
-          <li><small>LinkedIn</small><a class="val" href="https://www.linkedin.com/in/sandra-ngaire/" target="_blank" rel="noopener">in/sandra-ngaire</a><span></span></li>
+          <li><small class="label">Email</small><a class="val" href="mailto:sandrangaire.brand@gmail.com">sandrangaire.brand@gmail.com</a><button class="copy-btn" type="button" id="copy-email" data-copy="sandrangaire.brand@gmail.com">Copy</button></li>
+          <li><small class="label">WhatsApp</small><a class="val" href="https://wa.me/254739588980" target="_blank" rel="noopener">+254 739 588980</a><button class="copy-btn" type="button" id="copy-phone" data-copy="+254 739 588980">Copy</button></li>
+          <li><small class="label">LinkedIn</small><a class="val" href="https://www.linkedin.com/in/sandra-ngaire/" target="_blank" rel="noopener">in/sandra-ngaire</a><span></span></li>
         </ul>
       </div>
       <div class="contact-photo">
@@ -533,6 +533,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </footer>
 
 <script>
+(function () {
+  var header = document.querySelector('.site-header');
+  var update = function () { header.classList.toggle('scrolled', window.scrollY > 60); };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
 document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var text = btn.getAttribute('data-copy');
