@@ -109,6 +109,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .hero-copy { padding-bottom: 0; }
   .hero-photo { max-width: 22rem; width: 100%; justify-self: center; }
 }
+/* phones only: name on one line, roles side by side, smaller tagline */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 11vw; white-space: nowrap; }
+  .hero h1 .last { display: inline; }
+  .roles { flex-wrap: nowrap; gap: .35rem; }
+  .roles span { font-size: clamp(.55rem, 2.45vw, .66rem); letter-spacing: .04em; padding: .3rem .55rem; white-space: nowrap; }
+  .tagline { font-size: 1.15rem; }
+}
 
 /* sections */
 section { scroll-margin-top: 4.5rem; }
@@ -206,13 +214,10 @@ section { scroll-margin-top: 4.5rem; }
 
 /* career */
 .career-alt { background: var(--card); }
-.roles-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.roles-grid li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--line); }
-.roles-grid img { width: 4.5rem; height: 4.5rem; object-fit: contain; background: #FFFFFF; border-radius: .75rem; padding: .35rem; border: 1px solid var(--line); }
-.roles-grid b { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
-.roles-grid span { color: var(--muted); font-size: var(--step--1); line-height: 1.4; display: block; }
-@media (max-width: 900px) { .roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .roles-grid { grid-template-columns: 1fr; } }
+.roles-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.roles-grid li { display: grid; min-width: 0; }
+.roles-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #FFFFFF; border-radius: 1rem; padding: .75rem; border: 1px solid var(--line); }
+@media (max-width: 760px) { .roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; } }
 
 .sectors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .sector { display: grid; gap: .6rem; align-content: start; padding: 1.25rem; border-radius: 1rem; background: var(--paper); }
@@ -297,7 +302,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="hero" aria-labelledby="hero-name">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Kenya · East Africa</span>
         <h1 id="hero-name">Sandra <span class="last">Ngaire</span></h1>
         <div class="roles"><span>Executive Brand Strategist</span><span>Trainer &amp; Speaker</span></div>
         <p class="tagline">Strengthening leadership brands. <em>Elevating executive presence.</em> Building influential voices.</p>
@@ -427,12 +431,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <ul class="roles-grid">
-        <li><img src="img/logo-technoserve.webp" alt="TechnoServe logo" loading="lazy"><div><b>TechnoServe</b><span>Ed-Tech Program · Social Media &amp; Content Management</span></div></li>
-        <li><img src="img/logo-andersen.webp" alt="Andersen logo" loading="lazy"><div><b>Andersen in Kenya</b><span>Digital Marketing &amp; Business Development</span></div></li>
-        <li><img src="img/logo-cdi.webp" alt="CDI Africa Coaching Group logo" loading="lazy"><div><b>CDI Africa Coaching Group</b><span>Digital Marketing &amp; Communication</span></div></li>
-        <li><img src="img/logo-bean.webp" alt="Bean Interactive logo" loading="lazy"><div><b>Bean Interactive</b><span>Content &amp; Community Manager</span></div></li>
-        <li><img src="img/logo-fcm.webp" alt="FCM Travel Solutions logo" loading="lazy"><div><b>FCM Travel Solutions</b><span>Marketing Executive</span></div></li>
-        <li><img src="img/logo-strathmore.webp" alt="Strathmore Business School logo" loading="lazy"><div><b>Strathmore Business School</b><span>Marketing Intern</span></div></li>
+        <li><img src="img/logo-technoserve.webp" alt="TechnoServe" loading="lazy"></li>
+        <li><img src="img/logo-andersen.webp" alt="Andersen in Kenya" loading="lazy"></li>
+        <li><img src="img/logo-cdi.webp" alt="CDI Africa Coaching Group" loading="lazy"></li>
+        <li><img src="img/logo-bean.webp" alt="Bean Interactive" loading="lazy"></li>
+        <li><img src="img/logo-fcm.webp" alt="FCM Travel Solutions" loading="lazy"></li>
+        <li><img src="img/logo-strathmore.webp" alt="Strathmore Business School" loading="lazy"></li>
       </ul>
 
       <div class="sectors">
