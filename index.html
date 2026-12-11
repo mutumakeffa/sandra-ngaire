@@ -8,7 +8,7 @@
 <meta name="description" content="Sandra Ngaire, Executive Brand Strategist, Trainer and Speaker. Strengthening leadership brands, elevating executive presence and building influential voices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: an executive profile. Asymmetric, left-anchored text with the portrait breaking out of a crimson band;
@@ -90,6 +90,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover { color: var(--ink); }
 .nav .cta { color: var(--on-dark); background: var(--crimson); padding: .35rem .9rem; border-radius: 999px; }
 .nav .cta:hover { color: var(--on-dark); background: var(--navy); }
+/* light/dark toggle: moon while light, sun while dark */
+.nav { align-items: center; }
+.theme-toggle { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, transform .3s; }
+.theme-toggle:hover { border-color: var(--crimson); }
+.theme-toggle:active { transform: rotate(-20deg); }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
 @media (max-width: 720px) { .nav a:not(.cta) { display: none; } }
 /* phones only: the bar stays out of the way at the top and slides in once you scroll down */
 @media (max-width: 600px) {
@@ -103,8 +115,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero-copy { min-width: 0; padding-bottom: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 1.5rem; }
 .hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.035em; line-height: .92; text-transform: uppercase; }
 .hero h1 .last { color: var(--crimson-ink); display: block; }
-.roles { display: flex; flex-wrap: wrap; gap: .5rem; }
-.roles span { font-size: var(--step--1); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: .3rem .85rem; }
+/* job title as a quiet text line, so the only pill in the hero is the button */
+.roles { display: flex; flex-wrap: wrap; align-items: center; row-gap: .25rem; }
+.roles span { display: inline-flex; align-items: center; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.roles span + span::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--crimson); margin-inline: .7rem; }
 .tagline { font-family: var(--font-display); font-size: var(--step-2); font-weight: 500; line-height: 1.25; max-width: 30ch; }
 .tagline em { font-style: normal; color: var(--crimson-ink); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -124,8 +138,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 600px) {
   .hero h1 { font-size: 11vw; white-space: nowrap; }
   .hero h1 .last { display: inline; }
-  .roles { flex-wrap: nowrap; gap: .35rem; }
-  .roles span { font-size: clamp(.55rem, 2.45vw, .66rem); letter-spacing: .04em; padding: .3rem .55rem; white-space: nowrap; }
+  .roles { flex-wrap: nowrap; }
+  .roles span { font-size: clamp(.6rem, 2.7vw, .72rem); letter-spacing: .06em; white-space: nowrap; }
+  .roles span + span::before { margin-inline: .5rem; }
   .tagline { font-size: 1.15rem; }
   .tagline-end { display: block; }
   .hero .btn.ghost { display: none; }
@@ -298,6 +313,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#career">Career</a>
       <a href="#kind-words">Kind words</a>
       <a class="cta" href="#contact">Let’s connect</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -533,6 +549,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  var isDark = function () { return root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
+  var label = function () { btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); };
+  label();
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+})();
 (function () {
   var header = document.querySelector('.site-header');
   var update = function () { header.classList.toggle('scrolled', window.scrollY > 60); };
