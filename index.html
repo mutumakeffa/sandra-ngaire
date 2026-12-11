@@ -24,6 +24,10 @@
   --navy: #262A5E;
   --on-dark: #FFFFFF;
   --band-muted: #F3C9C4;
+  --glow-sun: #FFC83D;     /* toggle hint in dark mode */
+  --glow-moon: #7C6CF0;    /* toggle hint in light mode */
+  --glow-c: var(--glow-moon);
+  --glow-inset: rgba(255, 255, 255, .75);
   --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --font-body: "Figtree", "Helvetica Neue", Arial, system-ui, sans-serif;
   --step--1: clamp(.82rem, .8rem + .1vw, .88rem);
@@ -92,9 +96,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav .cta:hover { color: var(--on-dark); background: var(--navy); }
 /* light/dark toggle: moon while light, sun while dark */
 .nav { align-items: center; }
-.theme-toggle { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, transform .3s; }
+.theme-toggle { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s, transform .3s, color .6s; }
 .theme-toggle:hover { border-color: var(--crimson); }
 .theme-toggle:active { transform: rotate(-20deg); }
+/* first-visit hint: a moonlight (light mode) or sunlight (dark mode) pulse that fades after a few scrolls */
+:root[data-theme="dark"] { --glow-c: var(--glow-sun); --glow-inset: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glow-c: var(--glow-sun); --glow-inset: transparent; } }
+.theme-toggle.hint { color: var(--glow-c); border-color: color-mix(in srgb, var(--glow-c) 70%, transparent); animation: toggle-glow 1.6s ease-in-out infinite; }
+.theme-toggle.hint-end { animation: toggle-glow-end .6s ease-out forwards; }
+@keyframes toggle-glow {
+  0%, 100% { box-shadow: 0 0 0 0 transparent, inset 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 16px 4px color-mix(in srgb, var(--glow-c) 60%, transparent), inset 0 0 6px var(--glow-inset); }
+}
+@keyframes toggle-glow-end {
+  from { box-shadow: 0 0 16px 4px color-mix(in srgb, var(--glow-c) 60%, transparent), inset 0 0 6px var(--glow-inset); }
+  to { box-shadow: 0 0 0 0 transparent, inset 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-toggle.hint { box-shadow: 0 0 16px 4px color-mix(in srgb, var(--glow-c) 60%, transparent), inset 0 0 6px var(--glow-inset); } }
 .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
@@ -106,7 +124,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* phones only: the bar stays out of the way at the top and slides in once you scroll down */
 @media (max-width: 600px) {
   .site-header { position: fixed; left: 0; right: 0; transition: transform .3s ease, opacity .3s ease; }
-  html.js .site-header:not(.scrolled):not(:focus-within) { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); opacity: 0; pointer-events: none; }
+  html.js .site-header:not(.scrolled):not(:has(:focus-visible)) { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); opacity: 0; pointer-events: none; }
 }
 
 /* hero */
@@ -560,6 +578,42 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     try { localStorage.setItem('theme', next); } catch (e) {}
     label();
   });
+  // first-visit hint: glow until the visitor has scrolled 3 times or used the toggle
+  var seen = false;
+  try { seen = localStorage.getItem('themeHintSeen') === '1'; } catch (e) {}
+  if (!seen) {
+    var phone = window.matchMedia('(max-width: 600px)');
+    var started = false, done = false, skipping = false, gestures = 0, idle = null;
+    var start = function () { started = true; btn.classList.add('hint'); };
+    var stop = function () {
+      if (done) return;
+      done = true;
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(idle);
+      if (started) {
+        btn.classList.remove('hint');
+        btn.classList.add('hint-end');
+        setTimeout(function () { btn.classList.remove('hint-end'); }, 700);
+      }
+      try { localStorage.setItem('themeHintSeen', '1'); } catch (e) {}
+    };
+    var onScroll = function () {
+      if (!started) {
+        if (window.scrollY <= 60) return;
+        start();          // phones: begins when the navbar slides in
+        skipping = true;  // the scroll that revealed it doesn't count
+      }
+      clearTimeout(idle);
+      idle = setTimeout(function () {
+        if (skipping) { skipping = false; return; }
+        gestures += 1;
+        if (gestures >= 3) stop();
+      }, 150);
+    };
+    if (!phone.matches) start();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', stop);
+  }
 })();
 (function () {
   var header = document.querySelector('.site-header');
