@@ -169,7 +169,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 section { scroll-margin-top: 4.5rem; }
 .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .section-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
-.section-head p { color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.section-head p { color: var(--muted); }
 
 /* crimson manifesto band */
 .band { background: var(--crimson); color: var(--on-dark); }
@@ -185,7 +185,7 @@ section { scroll-margin-top: 4.5rem; }
 .about figure img { border-radius: 1.25rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; width: 100%; }
 .about figcaption { margin-top: .75rem; font-size: var(--step--1); color: var(--muted); }
 .about .copy { display: grid; gap: 1.1rem; max-width: 38rem; }
-.about .belief { margin-top: .5rem; font-size: var(--step-1); line-height: 1.5; }
+.about .belief { margin-top: .5rem; }
 .about .belief strong { color: var(--crimson-ink); font-weight: 600; }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about figure { position: static; max-width: 22rem; } }
 
@@ -249,7 +249,13 @@ section { scroll-margin-top: 4.5rem; }
 .format span { color: var(--band-muted); font-weight: 500; }
 .speak-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
 .speak-foot p { color: var(--muted); max-width: 44rem; }
-@media (max-width: 760px) { .themes, .formats, .speak-foot { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .themes, .speak-foot { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .formats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .format { padding: .85rem .6rem; gap: 0; }
+  .format b { font-size: var(--step-0); }
+  .format span { font-size: .72rem; line-height: 1.3; }
+}
 
 /* career */
 .career-alt { background: var(--card); }
@@ -264,7 +270,10 @@ section { scroll-margin-top: 4.5rem; }
 .sector ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-weight: 500; }
 .sector .note { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
 @media (max-width: 900px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .sectors { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .sectors { gap: .6rem; margin-top: clamp(1.5rem, 5vw, 2.5rem); }
+  .sector { padding: .9rem; gap: .4rem; }
+}
 
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .stage img { border-radius: 1rem; width: 100%; aspect-ratio: 512 / 415; object-fit: cover; }
@@ -474,7 +483,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </ul>
 
       <div class="sectors">
-        <div class="sector"><h4>FMCG</h4><ul><li>KAPA Oil Refineries</li><li>House of Peptang</li><li>Orchid Valley</li><li>Kisasa Home</li></ul></div>
+        <div class="sector"><h4>FMCG</h4><ul><li>KAPA Oil Refineries</li><li>House of Peptang</li><li>Orchid Valley</li></ul></div>
         <div class="sector"><h4>Financial services</h4><ul><li>Family Bank Limited</li><li>Lipa Later</li></ul></div>
         <div class="sector"><h4>Non-profit</h4><ul><li>PSI-Kenya</li><li>One by One</li></ul></div>
         <div class="sector"><h4>Personal brand clients</h4><ul><li>Dr. Mukami Gathariki <span class="note">Board-Certified Plastic Surgeon</span></li><li class="note">Brand positioning · Social media management</li></ul></div>
@@ -562,7 +571,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <footer>
   <div class="wrap">
     <span>Sandra Ngaire · Executive Brand Strategist, Trainer and Speaker</span>
-    <span>Kenya · East Africa</span>
   </div>
 </footer>
 
